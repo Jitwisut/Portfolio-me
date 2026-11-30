@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Big_Shoulders, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const display = Big_Shoulders({
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
-  variable: "--font-fraunces",
+  axes: ["opsz"],
+  variable: "--font-condensed",
   display: "swap",
 });
-const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
-const plexMono = IBM_Plex_Mono({
+const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-plex-mono",
@@ -18,19 +18,20 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jitwisut Thobut — One Day at the Pavilion",
+  title: "Jitwisut Thobut — The Digital Architect",
   description:
-    "Portfolio of Jitwisut Thobut, full-stack developer and interface designer. Spend a day at a small concrete pavilion — from sunrise to the last light on.",
-  keywords: ["Jitwisut", "Fullstack Developer", "Designer", "Web Developer", "Portfolio", "Next.js", "React", "Three.js", "ElysiaJS", "Bun"],
+    "Portfolio of Jitwisut Thobut, creative developer. Building digital experiences beyond the interface — web apps, realtime systems and AI tools.",
+  keywords: ["Jitwisut", "Creative Developer", "Full-stack Developer", "Web Developer", "Portfolio", "Next.js", "Three.js", "ElysiaJS", "Bun"],
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e9d3bf",
+  themeColor: "#090B0F",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${hanken.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         {children}
         <Analytics />

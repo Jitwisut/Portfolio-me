@@ -17,6 +17,21 @@ export const profile = {
   email: "tanzajitwisut@gmail.com",
 };
 
+/** Hero copy and the floating identity module. */
+export const identity = {
+  wordmark: "JITWISUT",
+  headline: "Creative Developer",
+  copy: "Building digital experiences beyond the interface.",
+  role: "Creative developer",
+  specialization: "Full-stack systems & interactive interfaces",
+  /**
+   * TODO(owner): confirm your real availability. `null` renders a clearly
+   * marked placeholder instead of claiming a status.
+   */
+  availability: "Open to opportunities" as string | null,
+  stack: ["Next.js", "TypeScript", "Three.js", "Bun · Elysia", "PostgreSQL"],
+};
+
 export const socials = [
   { label: "GitHub", handle: "@Jitwisut", href: "https://github.com/Jitwisut" },
   {

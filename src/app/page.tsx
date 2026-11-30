@@ -1,29 +1,25 @@
-import DayController from "@/components/DayController";
-import StageLayer from "@/components/scene/StageLayer";
-import Loader from "@/components/ui/Loader";
-import Sundial from "@/components/ui/Sundial";
-import Cursor from "@/components/ui/Cursor";
-import Intro from "@/components/sections/Intro";
-import About from "@/components/sections/About";
-import Works from "@/components/sections/Works";
-import Experience from "@/components/sections/Experience";
-import Contact from "@/components/sections/Contact";
+import Experience from "@/components/Experience";
+import { projects } from "@/data/projects";
+import { profile } from "@/data/profile";
 
 export default function Home() {
   return (
     <>
-      <DayController />
-      <StageLayer />
-      <Loader />
-      <Sundial />
-      <Cursor />
-      <main className="relative z-10">
-        <Intro />
-        <About />
-        <Works />
-        <Experience />
-        <Contact />
-      </main>
+      <Experience />
+      <noscript>
+        <main style={{ padding: "6vw", color: "#F4F4F4", background: "#090B0F", position: "relative", zIndex: 100 }}>
+          <h1>{profile.name} — Creative Developer</h1>
+          <ul>
+            {projects.map((p) => (
+              <li key={p.id}>
+                <strong>{p.title}</strong> — {p.description}{" "}
+                {p.liveUrl && <a href={p.liveUrl}>Live</a>} {p.githubUrl && <a href={p.githubUrl}>GitHub</a>}
+              </li>
+            ))}
+          </ul>
+          <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        </main>
+      </noscript>
     </>
   );
 }
